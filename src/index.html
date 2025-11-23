@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartContract DApp - Enhanced Interface</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4338ca;
+            --secondary: #8b5cf6;
+            --accent: #14b8a6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --card-hover: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-primary);
+        }
+
+        .navbar {
+            background: var(--card-bg);
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 1px solid var(--border);
+        }
+
+        .navbar h1 {
+            color: var(--primary);
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .navbar-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .badge.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+
+        .badge.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: var(--warning);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-header h2 {
+            color: var(--text-primary);
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-family: inherit;
+            background: rgba(15, 23, 42, 0.5);
+            color: var(--text-primary);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn.btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn.btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn.btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn.btn-secondary {
+            background: linear-gradient(135deg, #475569, #334155);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .output-box {
+            background: rgba(99, 102, 241, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            word-break: break-all;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .output-box.success {
+            background: rgba(16, 185, 129, 0.05);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .output-box.warning {
+            background: rgba(245, 158, 11, 0.05);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .output-box.info {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .output-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .output-value {
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+
+        .counter-display {
+            text-align: center;
+            font-size: 4em;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 15px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            text-shadow: 0 0 30px rgba(99, 102, 241, 0.8);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(99, 102, 241, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85em;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid;
+        }
+
+        .alert.warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .alert.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .alert.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid rgba(99, 102, 241, 0.2);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .transaction-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .transaction-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .transaction-list::-webkit-scrollbar-track {
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 10px;
+        }
+
+        .transaction-list::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .transaction-item {
+            background: rgba(99, 102, 241, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .transaction-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateX(5px);
+        }
+
+        .transaction-item .tx-hash {
+            font-family: monospace;
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            word-break: break-all;
+        }
+
+        .transaction-item .tx-type {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .transaction-item .tx-time {
+            font-size: 0.8em;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-family: monospace;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* Glow effects */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(99, 102, 241, 1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <h1 class="glow">
+            <span>🔗</span>
+            SmartContract DApp
+        </h1>
+        <div class="navbar-info">
+            <div class="badge warning" id="connectionStatus">
+                <span>🔴</span>
+                Disconnected
+            </div>
+            <div class="badge" id="networkBadge">
+                <span>🌐</span>
+                <span id="networkName">No Network</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Alert for MetaMask -->
+        <div class="alert warning" id="metamaskAlert">
+            <span>⚠️</span>
+            <div>
+                <strong>Connect MetaMask:</strong> Make sure MetaMask is installed and connected to Ganache (localhost:7545)
+            </div>
+        </div>
+
+        <!-- Error Alert -->
+        <div class="alert error" id="errorAlert" style="display: none;">
+            <span>❌</span>
+            <div id="errorMessage"></div>
+        </div>
+
+        <!-- Success Alert -->
+        <div class="alert success" id="successAlert" style="display: none;">
+            <span>✅</span>
+            <div id="successMessage"></div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid">
+            <!-- Contract Information Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><span>📋</span> Contract Information</h2>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-label">Contract Address:</div>
+                    <div class="info-value" id="contractAddress">Not Connected</div>
+                    
+                    <div class="info-label">Your Account:</div>
+                    <div class="info-value" id="userAccount">Not Connected</div>
+                    
+                    <div class="info-label">Network ID:</div>
+                    <div class="info-value" id="networkId">-</div>
+                    
+                    <div class="info-label">Contract Owner:</div>
+                    <div class="info-value" id="ownerAddress">Loading...</div>
+                    
+                    <div class="info-label">Your Balance:</div>
+                    <div class="info-value" id="userBalance">0 ETH</div>
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn btn-success" onclick="refreshAll()">
+                        🔄 Refresh All
+                    </button>
+                    <button class="btn btn-secondary" onclick="connectWallet()">
+                        🔌 Reconnect
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><span>📊</span> Statistics</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalTransactions">0</div>
+                        <div class="stat-label">Total TXs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="messageChanges">0</div>
+                        <div class="stat-label">Messages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="valueIncrements">0</div>
+                        <div class="stat-label">Increments</div>
+                    </div>
+                </div>
+
+                <div class="output-box info" style="margin-top: 20px;">
+                    <div class="output-label">Last Transaction:</div>
+                    <div class="output-value" id="lastTxHash">None</div>
+                    <div style="margin-top: 10px;">
+                        <div class="output-label">Gas Used:</div>
+                        <div class="output-value" id="lastGasUsed">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Message Manager Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><span>💬</span> Message Manager</h2>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('setMsg')">Set Message</button>
+                    <button class="tab" onclick="switchTab('getMsg')">View Message</button>
+                </div>
+
+                <div id="setMsg" class="tab-content active">
+                    <div class="form-group">
+                        <label for="newMessage">Enter New Message:</label>
+                        <textarea id="newMessage" placeholder="Type your message here..." rows="4"></textarea>
+                        <small style="color: var(--text-secondary); display: block; margin-top: 5px;">
+                            📝 This message will be stored on the blockchain
+                        </small>
+                    </div>
+
+                    <button class="btn" onclick="setMessage()">
+                        📤 Set Message on Blockchain
+                    </button>
+
+                    <div class="loading" id="setMessageLoading">
+                        <div class="spinner"></div>
+                        <p>Sending transaction to blockchain...</p>
+                    </div>
+                </div>
+
+                <div id="getMsg" class="tab-content">
+                    <div class="output-box success">
+                        <div class="output-label">Current Message:</div>
+                        <div class="output-value" id="currentMessage" style="font-size: 1.2em; margin-top: 10px;">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success" onclick="getMessage()" style="margin-top: 15px;">
+                        🔄 Refresh Message
+                    </button>
+                </div>
+            </div>
+
+            <!-- Value Counter Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2><span>🔢</span> Value Counter</h2>
+                </div>
+
+                <div class="counter-display glow" id="counterDisplay">0</div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <p style="text-align: center; color: var(--text-secondary); margin-bottom: 20px;">
+                    Progress: <span id="progressText">0</span>/100
+                </p>
+
+                <div class="btn-group">
+                    <button class="btn" onclick="incrementValue()">
+                        ➕ Increment (+1)
+                    </button>
+                    <button class="btn btn-success" onclick="getValue()">
+                        🔄 Refresh Value
+                    </button>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-warning" onclick="incrementByAmount()">
+                        ⬆️ Add Custom Amount
+                    </button>
+                    <button class="btn btn-danger" onclick="resetCounter()">
+                        🔄 Reset Counter
+                    </button>
+                </div>
+
+                <div class="loading" id="counterLoading">
+                    <div class="spinner"></div>
+                    <p>Processing transaction...</p>
+                </div>
+
+                <div class="output-box warning" style="margin-top: 20px;">
+                    <div class="output-label">💡 Quick Actions:</div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="quickIncrement(5)" style="width: auto; padding: 8px 15px; font-size: 0.9em;">
+                            +5
+                        </button>
+                        <button class="btn btn-secondary" onclick="quickIncrement(10)" style="width: auto; padding: 8px 15px; font-size: 0.9em;">
+                            +10
+                        </button>
+                        <button class="btn btn-secondary" onclick="quickIncrement(25)" style="width: auto; padding: 8px 15px; font-size: 0.9em;">
+                            +25
+                        </button>
+                        <button class="btn btn-secondary" onclick="quickIncrement(50)" style="width: auto; padding: 8px 15px; font-size: 0.9em;">
+                            +50
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transaction History Card -->
+        <div class="card">
+            <div class="card-header">
+                <h2><span>📜</span> Transaction History</h2>
+                <button class="btn btn-secondary" onclick="clearHistory()" style="width: auto; padding: 8px 15px;">
+                    🗑️ Clear
+                </button>
+            </div>
+            
+            <div class="transaction-list" id="transactionList">
+                <p style="text-align: center; color: var(--text-secondary); padding: 20px;">
+                    No transactions yet. Start by interacting with the contract!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script>
+        // Contract ABI
+        const contractABI = [
+            {
+                "inputs": [{"internalType": "string", "name": "initMessage", "type": "string"}],
+                "stateMutability": "nonpayable",
+                "type": "constructor"
+            },
+            {
+                "inputs": [],
+                "name": "getMessage",
+                "outputs": [{"internalType": "string", "name": "", "type": "string"}],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "getValue",
+                "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "incrementValue",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "message",
+                "outputs": [{"internalType": "string", "name": "", "type": "string"}],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "owner",
+                "outputs": [{"internalType": "address", "name": "", "type": "address"}],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [{"internalType": "string", "name": "newMessage", "type": "string"}],
+                "name": "setMessage",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "value",
+                "outputs": [{"internalType": "uint256", "name": "", "type": "uint256"}],
+                "stateMutability": "view",
+                "type": "function"
+            }
+        ];
+
+        // IMPORTANT: Replace with your deployed contract address
+        const contractAddress = "0xD4bDd8914A8C368dc7a2D3E5E63e7644CA62803d";
+        let web3;
+        let contract;
+        let userAccount;
+        let transactions = [];
+        let stats = {
+            totalTransactions: 0,
+            messageChanges: 0,
+            valueIncrements: 0
+        };
+
+        // Initialize on page load
+        window.addEventListener('load', async () => {
+            await initWeb3();
+        });
+
+        // Initialize Web3
+        async function initWeb3() {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    web3 = new Web3(window.ethereum);
+                    await connectWallet();
+                } catch (error) {
+                    showError("Failed to initialize Web3: " + error.message);
+                }
+            } else {
+                showError("MetaMask is not installed. Please install MetaMask to use this DApp.");
+            }
+        }
+
+        // Connect Wallet
+        async function connectWallet() {
+            try {
+                await window.ethereum.request({ method: 'eth_requestAccounts' });
+                
+                const accounts = await web3.eth.getAccounts();
+                userAccount = accounts[0];
+                
+                const networkId = await web3.eth.net.getId();
+                const balance = await web3.eth.getBalance(userAccount);
+                const balanceInEth = web3.utils.fromWei(balance, 'ether');
+                
+                contract = new web3.eth.Contract(contractABI, contractAddress);
+                
+                // Update UI
+                document.getElementById('contractAddress').textContent = contractAddress;
+                document.getElementById('userAccount').textContent = userAccount;
+                document.getElementById('networkId').textContent = networkId;
+                document.getElementById('userBalance').textContent = parseFloat(balanceInEth).toFixed(4) + ' ETH';
+                
+                const networkName = getNetworkName(networkId);
+                document.getElementById('networkName').textContent = networkName;
+                
+                // Update connection status
+                const statusBadge = document.getElementById('connectionStatus');
+                statusBadge.innerHTML = '<span>🟢</span> Connected';
+                statusBadge.classList.remove('warning');
+                statusBadge.classList.add('success');
+                
+                // Hide MetaMask alert
+                document.getElementById('metamaskAlert').style.display = 'none';
+                
+                // Load contract data
+                await loadContractData();
+                
+                showSuccess("Successfully connected to MetaMask!");
+                
+            } catch (error) {
+                showError("Failed to connect wallet: " + error.message);
+            }
+        }
+
+        // Get Network Name
+        function getNetworkName(networkId) {
+            const networks = {
+                1: 'Ethereum Mainnet',
+                3: 'Ropsten Testnet',
+                4: 'Rinkeby Testnet',
+                5: 'Goerli Testnet',
+                42: 'Kovan Testnet',
+                5777: 'Ganache',
+                1337: 'Ganache'
+            };
+            return networks[networkId] || `Network ID: ${networkId}`;
+        }
+
+        // Load Contract Data
+        async function loadContractData() {
+            try {
+                const owner = await contract.methods.owner().call();
+                document.getElementById('ownerAddress').textContent = owner;
+                
+                await getValue();
+                await getMessage();
+            } catch (error) {
+                console.error("Error loading contract data:", error);
+                showError("Failed to load contract data. Make sure the contract is deployed!");
+            }
+        }
+
+        // Set Message
+        async function setMessage() {
+            const newMessage = document.getElementById('newMessage').value.trim();
+            
+            if (!newMessage) {
+                showError("Please enter a message");
+                return;
+            }
+            
+            showLoading('setMessageLoading', true);
+            hideAlerts();
+            
+            try {
+                const tx = await contract.methods.setMessage(newMessage).send({ from: userAccount });
+                
+                document.getElementById('newMessage').value = '';
+                await getMessage();
+                
+                // Update stats
+                stats.messageChanges++;
+                stats.totalTransactions++;
+                updateStats();
+                
+                // Add to transaction history
+                addTransaction('Set Message', tx.transactionHash, tx.gasUsed);
+                
+                showLoading('setMessageLoading', false);
+                showSuccess("Message successfully updated on blockchain!");
+                
+            } catch (error) {
+                showLoading('setMessageLoading', false);
+                showError("Transaction failed: " + error.message);
+            }
+        }
+
+        // Get Message
+        async function getMessage() {
+            hideAlerts();
+            try {
+                const message = await contract.methods.getMessage().call();
+                document.getElementById('currentMessage').textContent = message || "No message set";
+            } catch (error) {
+                showError("Failed to get message: " + error.message);
+            }
+        }
+
+        // Increment Value
+        async function incrementValue() {
+            showLoading('counterLoading', true);
+            hideAlerts();
+            
+            try {
+                const tx = await contract.methods.incrementValue().send({ from: userAccount });
+                
+                await getValue();
+                
+                // Update stats
+                stats.valueIncrements++;
+                stats.totalTransactions++;
+                updateStats();
+                
+                // Add to transaction history
+                addTransaction('Increment Value (+1)', tx.transactionHash, tx.gasUsed);
+                
+                showLoading('counterLoading', false);
+                showSuccess("Value incremented successfully!");
+                
+            } catch (error) {
+                showLoading('counterLoading', false);
+                showError("Transaction failed: " + error.message);
+            }
+        }
+
+        // Quick Increment
+        async function quickIncrement(amount) {
+            if (!confirm(`This will send ${amount} transactions. Continue?`)) {
+                return;
+            }
+            
+            showLoading('counterLoading', true);
+            hideAlerts();
+            
+            try {
+                for (let i = 0; i < amount; i++) {
+                    await contract.methods.incrementValue().send({ from: userAccount });
+                }
+                
+                await getValue();
+                
+                stats.valueIncrements += amount;
+                stats.totalTransactions += amount;
+                updateStats();
+                
+                showLoading('counterLoading', false);
+                showSuccess(`Value incremented by ${amount}!`);
+                
+            } catch (error) {
+                showLoading('counterLoading', false);
+                showError("Transaction failed: " + error.message);
+            }
+        }
+
+        // Get Value
+        async function getValue() {
+            hideAlerts();
+            try {
+                const value = await contract.methods.getValue().call();
+                const valueNum = parseInt(value);
+                
+                document.getElementById('counterDisplay').textContent = valueNum;
+                
+                // Update progress bar
+                const progress = Math.min((valueNum / 100) * 100, 100);
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('progressText').textContent = valueNum;
+                
+            } catch (error) {
+                showError("Failed to get value: " + error.message);
+            }
+        }
+
+        // Increment by custom amount
+        async function incrementByAmount() {
+            const amount = prompt("Enter the amount to increment by:", "10");
+            
+            if (!amount || isNaN(amount) || amount <= 0) {
+                showError("Please enter a valid positive number");
+                return;
+            }
+            
+            await quickIncrement(parseInt(amount));
+        }
+
+        // Reset Counter (NOTE: This function doesn't exist in your contract, so it will fail)
+        async function resetCounter() {
+            showError("Reset function is not implemented in the smart contract. You can only increment!");
+        }
+
+        // Refresh All Data
+        async function refreshAll() {
+            hideAlerts();
+            try {
+                await loadContractData();
+                
+                // Refresh balance
+                const balance = await web3.eth.getBalance(userAccount);
+                const balanceInEth = web3.utils.fromWei(balance, 'ether');
+                document.getElementById('userBalance').textContent = parseFloat(balanceInEth).toFixed(4) + ' ETH';
+                
+                showSuccess("All data refreshed successfully!");
+            } catch (error) {
+                showError("Failed to refresh data: " + error.message);
+            }
+        }
+
+        // Switch Tabs
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Update Statistics
+        function updateStats() {
+            document.getElementById('totalTransactions').textContent = stats.totalTransactions;
+            document.getElementById('messageChanges').textContent = stats.messageChanges;
+            document.getElementById('valueIncrements').textContent = stats.valueIncrements;
+        }
+
+        // Add Transaction to History
+        function addTransaction(type, hash, gasUsed) {
+            const timestamp = new Date().toLocaleString();
+            
+            transactions.unshift({
+                type: type,
+                hash: hash,
+                gasUsed: gasUsed,
+                timestamp: timestamp
+            });
+            
+            // Keep only last 10 transactions
+            if (transactions.length > 10) {
+                transactions = transactions.slice(0, 10);
+            }
+            
+            // Update last transaction info
+            document.getElementById('lastTxHash').textContent = hash.substring(0, 20) + '...';
+            document.getElementById('lastGasUsed').textContent = gasUsed + ' gas';
+            
+            // Update transaction list UI
+            updateTransactionList();
+        }
+
+        // Update Transaction List UI
+        function updateTransactionList() {
+            const listElement = document.getElementById('transactionList');
+            
+            if (transactions.length === 0) {
+                listElement.innerHTML = `
+                    <p style="text-align: center; color: var(--text-secondary); padding: 20px;">
+                        No transactions yet. Start by interacting with the contract!
+                    </p>
+                `;
+                return;
+            }
+            
+            listElement.innerHTML = transactions.map(tx => `
+                <div class="transaction-item">
+                    <div class="tx-type">${tx.type}</div>
+                    <div class="tx-hash">TX: ${tx.hash}</div>
+                    <div class="tx-hash">Gas: ${tx.gasUsed}</div>
+                    <div class="tx-time">${tx.timestamp}</div>
+                </div>
+            `).join('');
+        }
+
+        // Clear Transaction History
+        function clearHistory() {
+            if (confirm("Are you sure you want to clear transaction history?")) {
+                transactions = [];
+                updateTransactionList();
+                showSuccess("Transaction history cleared!");
+            }
+        }
+
+        // Show Loading
+        function showLoading(elementId, show) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.style.display = show ? 'block' : 'none';
+            }
+        }
+
+        // Show Success Message
+        function showSuccess(message) {
+            const alert = document.getElementById('successAlert');
+            const messageElement = document.getElementById('successMessage');
+            
+            messageElement.textContent = message;
+            alert.style.display = 'flex';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Show Error Message
+        function showError(message) {
+            const alert = document.getElementById('errorAlert');
+            const messageElement = document.getElementById('errorMessage');
+            
+            messageElement.textContent = message;
+            alert.style.display = 'flex';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 7000);
+        }
+
+        // Hide All Alerts
+        function hideAlerts() {
+            document.getElementById('successAlert').style.display = 'none';
+            document.getElementById('errorAlert').style.display = 'none';
+        }
+
+        // Listen for account changes
+        if (window.ethereum) {
+            window.ethereum.on('accountsChanged', function (accounts) {
+                userAccount = accounts[0];
+                location.reload();
+            });
+
+            window.ethereum.on('chainChanged', function (chainId) {
+                location.reload();
+            });
+        }
+    </script>
+</body>
+</html>
